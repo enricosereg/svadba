@@ -36,6 +36,7 @@ input:not([type=radio]),select,textarea{width:100%;margin-top:6px;min-height:48p
 .pick label:has(:checked){border-color:#6b4a2b;background:#f4ebdd}
 .pick input{accent-color:#6b4a2b;width:20px;height:20px;margin:0;flex:none}
 #yes{display:grid;gap:22px}[hidden]{display:none!important}
+.hp{position:absolute!important;left:-9999px;width:1px!important}.small{margin:0;font-size:17px;color:#6b5334}button:disabled{opacity:.6;cursor:default}
 #done{background:#f4ebdd;border-radius:3px;padding:16px}
 footer{background:#46331f;color:#fff;text-align:center;padding:32px 20px}footer p{margin:0 auto}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -70,14 +71,25 @@ footer{background:#46331f;color:#fff;text-align:center;padding:32px 20px}footer 
 <label id="trasaw" hidden>Odkiaľ a kam<input id="trasa" name="trasa"></label>
 </div>
 <label>Odkaz pre nás<textarea id="odkaz" name="odkaz" rows="3"></textarea></label>
-<button>Odoslať odpoveď</button>
-<div id="done" role="status" hidden>Formulár funguje, ale toto je len ukážka, takže sa nič neodoslalo.</div>
+<input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="small">Údaje použijeme len na prípravu svadby.</p>
+<button id="send">Odoslať odpoveď</button>
+<div id="done" role="status" hidden></div>
 </form></section></main>
 <footer><h3>Enrico a Tatiana</h3><p>Máte otázku? Tu bude telefón na vás.</p></footer>
 <script>
-{const $=i=>document.getElementById(i),f=$('f');
+{const URL_ZAPISU='__URL__';
+const $=i=>document.getElementById(i),f=$('f');
 const upd=()=>{$('yes').hidden=!$('p1').checked;$('spoluw').hidden=$('pocet').value==='1';$('lozkaw').hidden=!$('u2').checked;$('trasaw').hidden=!$('o2').checked};
 f.addEventListener('input',()=>{$('done').hidden=true;upd()});f.addEventListener('change',upd);
-f.addEventListener('submit',e=>{e.preventDefault();f.reset();upd();$('done').hidden=false});upd()}
+let busy=false;
+f.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;busy=true;
+const d=new URLSearchParams(new FormData(f)),del=(...k)=>k.forEach(x=>d.delete(x)),b=$('send'),m=$('done'),nie=$('p2').checked;
+if(nie)del('pocet','spolu','strava','ubytovanie','lozka','odvoz','trasa');else{if($('pocet').value==='1')del('spolu');if(!$('u2').checked)del('lozka');if(!$('o2').checked)del('trasa')}
+b.disabled=true;b.textContent='Odosielam…';m.hidden=true;
+try{const r=await fetch(URL_ZAPISU,{method:'POST',body:d});if(!(await r.json()).ok)throw 0;
+f.reset();upd();m.textContent=nie?'Ďakujeme, že ste nám dali vedieť. Budete nám chýbať.':'Ďakujeme, vaša odpoveď je zapísaná. Tešíme sa na vás!'}
+catch{m.textContent='Odpoveď sa nepodarilo odoslať. Skontrolujte internet a skúste to znova.'}
+m.hidden=false;b.disabled=false;b.textContent='Odoslať odpoveď';busy=false});upd()}
 </script>
 </body></html>

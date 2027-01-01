@@ -84,12 +84,16 @@ footer h3{margin-bottom:4px}footer p{margin-bottom:0}
 form{display:grid;gap:30px;max-width:560px;margin:auto;text-align:left}
 label,legend{font-weight:700;font-size:17px;display:block;padding:0}
 fieldset{border:0;margin:0;padding:0}
-input:not([type=radio]),select,textarea{width:100%;margin-top:4px;min-height:48px;padding:10px 2px;border:0;border-bottom:1px solid #9a8263;border-radius:0;background:transparent;color:inherit;font:18px "Libre Caslon Text",Georgia,serif}
+input:not([type=radio]),select,textarea{width:100%;margin-top:4px;min-height:48px;padding:10px 2px;border:0;border-bottom:1px solid #9a8263;border-radius:0;background:transparent;color:inherit;font:18px "EB Garamond","Libre Caslon Text",Georgia,serif}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .pick label{display:flex;gap:10px;align-items:center;min-height:52px;padding:8px 14px;border:1px solid #c9b48c;border-radius:2px;cursor:pointer;font-weight:400;line-height:1.25}
 .pick label:has(:checked){border-color:#6b4a2b;background:#f6efe2}
 .pick input{accent-color:#6b4a2b;width:20px;height:20px;margin:0;flex:none}
 #yes,.more{display:grid;gap:30px}.more{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;margin-top:20px}
+#osoby{list-style:none;margin:0;padding:0}#osoby li{display:grid;grid-template-columns:1fr 48px;align-items:end;border:1px solid #c9b48c;border-radius:2px;margin-top:10px;padding-left:14px}
+#osoby li:has(input:focus-visible){outline:2px solid #6b4a2b}#osoby input:focus-visible{outline:0}#osoby input{margin:0;border:0;min-height:52px}#osoby button{height:52px;border:0;background:none;color:#6b4a2b;font:26px/1 Georgia,serif;cursor:pointer}
+.add{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:52px;margin-top:10px;border:1px dashed #a98a55;border-radius:2px;background:none;color:#6b4a2b;font:17px "Libre Caslon Text",Georgia,serif;cursor:pointer}.add span{font-size:28px;line-height:1}.add:hover,#osoby button:hover{background:#f6efe2}
+#spolu{margin-top:10px}#spolu:empty{display:none}
 .hp{position:absolute!important;left:-9999px;width:1px!important}
 .small{margin:0;font-size:15px;color:#6b5334}
 #send{font-size:18px;min-height:62px}

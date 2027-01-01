@@ -18,7 +18,8 @@
 <fieldset><legend>Potrebujete ubytovanie?</legend><div class="pick"><label><input type="radio" id="u1" name="ubytovanie" value="nie" checked>Nie</label><label><input type="radio" id="u2" name="ubytovanie" value="áno">Áno</label></div>
 <div class="more" id="lozkaw" hidden><label>Pre koľko osôb<input id="lozka" name="lozka" type="number" min="1" max="10" inputmode="numeric"></label></div></fieldset>
 <fieldset><legend>Potrebujete odvoz?</legend><div class="pick"><label><input type="radio" id="o1" name="odvoz" value="nie" checked>Nie</label><label><input type="radio" id="o2" name="odvoz" value="áno">Áno</label></div>
-<div class="more" id="trasaw" hidden><label>Odkiaľ<input id="odkial" name="odkial" maxlength="200"></label><label>Kam<input id="kam" name="kam" maxlength="200"></label></div></fieldset>
+<div class="more"><label>Odkiaľ vás odviezť<input id="odkial" name="odkial" maxlength="200"></label><label>Kam vás odviezť<input id="kam" name="kam" maxlength="200"></label></div></fieldset>
+<fieldset><legend>Máme vám rezervovať parkovanie?</legend><div class="pick"><label><input type="radio" id="k1" name="parkovanie" value="nie" checked>Nie</label><label><input type="radio" id="k2" name="parkovanie" value="áno">Áno</label></div></fieldset>
 </div>
 <label>Poznámka alebo otázka<textarea id="odkaz" name="odkaz" rows="3" maxlength="500"></textarea></label>
 <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -30,15 +31,13 @@
 <script>
 {const URL_ZAPISU='https://script.google.com/macros/s/AKfycbzHTU-w7HEHohgc5RAftZB92UK60W4JEnFy42WKl0r89Qw_xIkc_KLsl1Tis7nzxoGqtg/exec';
 const $=i=>document.getElementById(i),f=$('f');
-const upd=()=>{$('yes').hidden=$('p2').checked;$('spoluw').hidden=$('pocet').value==='1';$('lozkaw').hidden=!$('u2').checked;$('trasaw').hidden=!$('o2').checked;
+const upd=()=>{$('yes').hidden=$('p2').checked;$('spoluw').hidden=$('pocet').value==='1';$('lozkaw').hidden=!$('u2').checked;
 $('lozka').required=!$('yes').hidden&&$('u2').checked;$('odkial').required=$('kam').required=!$('yes').hidden&&$('o2').checked};
-f.addEventListener('input',()=>{$('done').hidden=true;upd()});f.addEventListener('change',upd);
+f.addEventListener('input',e=>{if(/^(odkial|kam)$/.test(e.target.id)&&e.target.value.trim())$('o2').checked=true;$('done').hidden=true;upd()});f.addEventListener('change',upd);
 let busy=false;
 f.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;busy=true;
 const d=new URLSearchParams(new FormData(f)),del=(...k)=>k.forEach(x=>d.delete(x)),b=$('send'),m=$('done'),nie=$('p2').checked;
-if($('o2').checked)d.set('trasa',$('odkial').value.trim()+' → '+$('kam').value.trim());
-del('odkial','kam');
-if(nie)del('pocet','spolu','ubytovanie','lozka','odvoz','trasa');else{if($('pocet').value==='1')del('spolu');if(!$('u2').checked)del('lozka')}
+if(nie)del('pocet','spolu','ubytovanie','lozka','odvoz','odkial','kam','parkovanie');else{if(!$('o2').checked)del('odkial','kam');if($('pocet').value==='1')del('spolu');if(!$('u2').checked)del('lozka')}
 b.disabled=true;b.textContent='Odosielam…';m.hidden=true;
 try{const r=await fetch(URL_ZAPISU,{method:'POST',body:d});if(!(await r.json()).ok)throw 0;
 f.reset();upd();m.textContent=nie?'Ďakujeme, že ste nám dali vedieť. Budete nám chýbať.':'Ďakujeme, vaša odpoveď je zapísaná. Tešíme sa na vás!'}
